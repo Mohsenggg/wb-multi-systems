@@ -1,1 +1,420 @@
-<p>services works!</p>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architectural Solutions</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Raleway:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+      color: #fff;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #ff6b6b;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn:hover {
+      background: #ff5252;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Parallax Section Styling */
+    .parallax-section {
+      min-height: 100vh;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 100px 0;
+    }
+
+    .section-content {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 10px;
+      max-width: 600px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      margin: 0 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+
+    .section-content p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .section-content ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-content ul li {
+      margin-bottom: 0.8rem;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .section-content ul li i {
+      color: #3498db;
+      position: absolute;
+      left: 0;
+      top: 5px;
+    }
+
+    /* Individual Section Backgrounds */
+    #facade {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1613494498355-4e5e8bd68f3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1772&q=80');
+    }
+
+    #doors-windows {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1591123120676-2d154f0233b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80');
+    }
+
+    #solutions {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80');
+    }
+
+    /* Section Color Coding */
+    #facade .section-content {
+      border-top: 5px solid #3498db;
+    }
+
+    #doors-windows .section-content {
+      border-top: 5px solid #2ecc71;
+    }
+
+    #solutions .section-content {
+      border-top: 5px solid #e74c3c;
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 12%;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #2c3e50;
+    }
+
+    .logo span {
+      color: #3498db;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #3498db;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 300px;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #3498db;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .section-content {
+        margin: 0 20px;
+        padding: 30px;
+      }
+
+      .section-content h2 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <div class="nav-container">
+    <div class="container">
+      <nav>
+        <div class="logo">WB<span>MultiSystems</span></div>
+        <ul class="nav-links">
+          <li><a href="#facade">Facade Systems</a></li>
+          <li><a href="#doors-windows">Doors & Windows</a></li>
+          <li><a href="#solutions">Interior & Exterior</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Innovative Architectural Solutions</h1>
+    <p>Transforming spaces with cutting-edge design and premium materials</p>
+    <a href="#facade" class="btn">Explore Our Services</a>
+  </section>
+
+  <!-- Facade Systems Section -->
+  <section id="facade" class="parallax-section">
+    <div class="section-content">
+      <h2>Facade Systems</h2>
+      <p>Our facade systems combine aesthetic appeal with functional performance. We offer innovative solutions that
+        enhance building efficiency while creating stunning visual impact.</p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Custom-designed facade solutions</li>
+        <li><i class="fas fa-check-circle"></i> Energy-efficient cladding systems</li>
+        <li><i class="fas fa-check-circle"></i> Weather-resistant materials</li>
+        <li><i class="fas fa-check-circle"></i> Sustainable and eco-friendly options</li>
+        <li><i class="fas fa-check-circle"></i> Professional installation and maintenance</li>
+      </ul>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Doors and Windows Section -->
+  <section id="doors-windows" class="parallax-section">
+    <div class="section-content">
+      <h2>Doors and Windows</h2>
+      <p>Enhance your space with our premium doors and windows collection. We combine security, functionality, and
+        design to create products that transform buildings.</p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> High-security entry doors</li>
+        <li><i class="fas fa-check-circle"></i> Energy-efficient window systems</li>
+        <li><i class="fas fa-check-circle"></i> Custom shapes and sizes</li>
+        <li><i class="fas fa-check-circle"></i> Smart home integration</li>
+        <li><i class="fas fa-check-circle"></i> Noise reduction technology</li>
+      </ul>
+      <a href="#" class="btn">View Products</a>
+    </div>
+  </section>
+
+  <!-- Interior and Exterior Solutions Section -->
+  <section id="solutions" class="parallax-section">
+    <div class="section-content">
+      <h2>Interior & Exterior Solutions</h2>
+      <p>Complete architectural solutions for both interior and exterior spaces. From concept to completion, we deliver
+        exceptional results that exceed expectations.</p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Complete interior design packages</li>
+        <li><i class="fas fa-check-circle"></i> Landscape and exterior design</li>
+        <li><i class="fas fa-check-circle"></i> Material selection and consultation</li>
+        <li><i class="fas fa-check-circle"></i> Project management services</li>
+        <li><i class="fas fa-check-circle"></i> Sustainable design practices</li>
+      </ul>
+      <a href="#" class="btn">Our Projects</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Us</h3>
+          <p>We are a leading provider of architectural solutions, specializing in facade systems, doors, windows, and
+            complete interior/exterior design services.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+          <p>
+            <i class="fas fa-envelope"></i> {{ email }}
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <p><a href="#facade">Facade Systems</a></p>
+          <p><a href="#doors-windows">Doors & Windows</a></p>
+          <p><a href="#solutions">Interior & Exterior</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 ArchSolutions. All rights reserved.</p>
+      </div>
+    </div>
+  </footer> -->
+
+  <script>
+    // Simple smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Add slight animation to section content when scrolling
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.section-content');
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (sectionTop < windowHeight * 0.75) {
+          section.style.opacity = '1';
+          section.style.transform = 'translateY(0)';
+        }
+      });
+    });
+
+    // Initialize section content styles
+    document.querySelectorAll('.section-content').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(50px)';
+      section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    });
+
+    // Trigger scroll event once to check initial state
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+
+</html>

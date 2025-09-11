@@ -1,23 +1,26 @@
 // app.component.scss
 .app-container {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-   backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-  background: {
-    image: url('/images/background.JPG'); // Update with your image path
-    size: cover;
-    position: center center;
-    repeat: no-repeat;
-    attachment: fixed; // Optional for parallax effect
-  }
-
-  // Content area takes remaining space
+  display: block; // ⬅️ remove flex for parallax pages
+  overflow-x: hidden; // prevent horizontal scroll
   main.content {
     flex: 1;
+        min-height: 100vh; // make sure router content fills screen
+
   }
 }
+body{
+  margin: 0px;
+}
+app-footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  margin-top: auto; /* ensures footer sits at the bottom */
+}
+
+
+@import "swiper/swiper-bundle.css";
 
 
 @media (max-width: 768px) {

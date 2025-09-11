@@ -1,1 +1,73 @@
-<p>work works!</p>
+
+<head>
+
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+</head>
+<body>
+  <!-- Swiper Container -->
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide" style="background-image:url('https://picsum.photos/id/1018/1600/900');">
+        <div class="slide-content">
+          <div class="slide-title" data-swiper-parallax="-300">Welcome</div>
+          <div class="slide-text" data-swiper-parallax="-100">
+            Experience smooth parallax transitions with Swiper.js
+          </div>
+        </div>
+      </div>
+
+
+
+      
+      <!-- Slide 2 -->
+      <div class="swiper-slide" style="background-image:url('https://picsum.photos/id/1015/1600/900');">
+        <div class="slide-content">
+          <div class="slide-title" data-swiper-parallax="-300">Discover</div>
+          <div class="slide-text" data-swiper-parallax="-100">
+            Each element moves at a different speed to create depth.
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="swiper-slide" style="background-image:url('https://picsum.photos/id/1016/1600/900');">
+        <div class="slide-content">
+          <div class="slide-title" data-swiper-parallax="-300">Enjoy</div>
+          <div class="slide-text" data-swiper-parallax="-100">
+            A fully responsive, touch-enabled parallax slider.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+
+    <!-- Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper('.swiper', {
+      speed: 1000,
+      parallax: true,
+      loop: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+  </script>
+</body>

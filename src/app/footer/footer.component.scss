@@ -1,0 +1,37 @@
+
+/* Footer */
+:host {
+  display: block;
+  margin-top: auto; /* THIS is essential — not on the inner <footer> tag */
+}
+footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  /* do NOT use position: fixed; */
+}
+
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 300px;
+  margin-bottom: 30px;
+}
+
+.footer-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #3498db;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+

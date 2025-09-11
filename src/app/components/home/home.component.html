@@ -1,15 +1,50 @@
-<section class="home-page">
-  <!-- Section 1 -->
-  <div class="content-section" *ngFor="let section of sections; let i = index">
-    <div class="text-content" [class.reverse]="i % 2 !== 0">
-      <h2>{{section.title}}</h2>
-      <p>{{section.description}}</p>
-      <button *ngIf="section.buttonText" class="cta-button">
-        {{section.buttonText}}
-      </button>
+<div class="welcome-page">
+
+
+<swiper-container 
+  init="false" 
+  class="swiper"
+  [ngStyle]="{'--swiper-navigation-color': '#fff', '--swiper-pagination-color': '#fff'}">
+  
+  <swiper-slide *ngFor="let slide of slides">
+    <div 
+      class="swiper-slide" 
+      [style.background-image]="'url(' + slide.image + ')'">
+      <div class="slide-content">
+        <div class="slide-title" data-swiper-parallax="-300">{{ slide.title }}</div>
+        <div class="slide-text" data-swiper-parallax="-100">{{ slide.text }}</div>
+      </div>
     </div>
-    <div class="image-container">
-      <img [src]="section.imageUrl" [alt]="section.imageAlt">
-    </div>
-  </div>
-</section>
+  </swiper-slide>
+
+</swiper-container>
+
+
+
+  <!-- Section 2 -->
+  <section class="section section2">
+    <h2>About</h2>
+    <p>Section 2 content...</p>
+  </section>
+
+  <!-- Section 1: Parallax -->
+  <section class="section section1">
+    <h2>Welcome</h2>
+    <p>Section 1 content...</p>
+  </section>
+
+
+
+  <!-- Section 3 -->
+  <section class="section section3">
+    <h2>Services</h2>
+    <p>Section 3 content...</p>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="section section4" >
+    <h2>Contact</h2>
+    <p>Section 4 content...</p>
+  </section>
+
+</div>

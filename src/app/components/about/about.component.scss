@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  width: 100%;
+  font-family: Geist, sans-serif;
+}
+
+
+.content {
+  position: sticky;
+  top: 0;
+  right: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 1;
+}
+
+section {
+  position: relative;
+  width: 100vw;
+  aspect-ratio: 1;
+}
+
+.image-container {
+  position: absolute;
+  top: 0;
+  width: 100vw;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+img {
+  position: absolute;
+  width: 100vw;
+  object-fit: cover;
+  bottom: 0;
+}
+
+h2 {
+  color: floralwhite;
+  line-height: 0.75;
+  font-family: sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  width: 500px;
+  max-width: 100%;
+  font-size: clamp(24px, 16vw, 56px);
+  text-wrap: balance;
+  word-wrap: break-word;
+}
+
+p {
+  color: floralwhite;
+  font-size: clamp(10px, 2vw, 14px);
+  line-height: 1.2;
+  width: 450px;
+  max-width: 100%;
+}
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: floralwhite;
+  background-color: black;
+  height: 150px;
+  font-style: italic;
+  font-size: clamp(12px, 2vw, 16px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/*
+https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
