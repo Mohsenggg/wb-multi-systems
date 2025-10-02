@@ -1,50 +1,73 @@
 <div class="welcome-page">
+  <!-- Navigation -->
+  <div class="nav-container">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a routerLink="/"><img src="assets/images/logo.JPG" alt="Company Logo"></a>
+        </div>
 
+        <!-- Mobile Menu Button -->
+        <div class="menu-toggle" id="mobile-menu" (click)="toggleMobileMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
 
-<swiper-container 
-  init="false" 
-  class="swiper"
-  [ngStyle]="{'--swiper-navigation-color': '#fff', '--swiper-pagination-color': '#fff'}">
-  
-  <swiper-slide *ngFor="let slide of slides">
-    <div 
-      class="swiper-slide" 
-      [style.background-image]="'url(' + slide.image + ')'">
-      <div class="slide-content">
-        <div class="slide-title" data-swiper-parallax="-300">{{ slide.title }}</div>
-        <div class="slide-text" data-swiper-parallax="-100">{{ slide.text }}</div>
-      </div>
+        <ul class="nav-links">
+          <li><a href="#" (click)="scrollTo('intro', $event)">Home</a></li>
+          <li><a href="#" (click)="scrollTo('services', $event)">Our Services</a></li>
+          <!-- <li><a href="#" (click)="scrollTo('work', $event)">Our Work</a></li> -->
+          <!-- <li><a href="#" (click)="scrollTo('about', $event)">About Us</a></li> -->
+          <li><a href="#" (click)="scrollTo('contact', $event)">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </swiper-slide>
+  </div>
 
-</swiper-container>
+  <!-- section 1 - intro -->
+  <section class="intro" id="intro">
+    <div class="overlay"></div>
+    <div class="intro-content">
+      <p class="welcome">Welcome to</p>
+      <h1>WB Multisystems</h1>
+      <p class="slogan">For Shaping modern facades with quality, innovation, and sustainability you can trust.</p>
+      <a href="#about" class="btn">Discover More</a>
+    </div>
+  </section>
 
-
-
-  <!-- Section 2 -->
-  <section class="section section2">
-    <h2>About</h2>
-    <p>Section 2 content...</p>
+  <!-- section 2 - services -->
+  <section id="services">
+    <div class="service-header">
+      <h1>Our Services</h1>
+    </div>
+    <swiper-container init="false" class="swiper"
+      [ngStyle]="{'--swiper-navigation-color': '#2c3e5073', '--swiper-pagination-color': '#7BB42E'}">
+      <swiper-slide *ngFor="let slide of slides">
+        <div class="overlay-half"></div>
+        <div class="swiper-slide" [style.background-image]="'url(' + slide.image + ')'">
+          <div class="slide-content">
+            <div class="slide-title" data-swiper-parallax="-300">{{ slide.title }}</div>
+            <div class="slide-text" data-swiper-parallax="-100">{{ slide.text }}</div>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
   </section>
 
   <!-- Section 1: Parallax -->
-  <section class="section section1">
-    <h2>Welcome</h2>
-    <p>Section 1 content...</p>
-  </section>
-
-
-
-  <!-- Section 3 -->
-  <section class="section section3">
-    <h2>Services</h2>
+  <!-- <section class="section section1" id="work">
+    <h2>Our Work</h2>
     <p>Section 3 content...</p>
-  </section>
-
-  <!-- Section 4 -->
-  <section class="section section4" >
-    <h2>Contact</h2>
+  </section> -->
+  
+  <!-- Section 2 -->
+  <!-- <section class="section section2" id="about">
+    <h2>About</h2>
     <p>Section 4 content...</p>
-  </section>
+  </section> -->
 
+      <div id="contact " class="service-header">
+      <h1>Contact With Us</h1>
+    </div>
 </div>

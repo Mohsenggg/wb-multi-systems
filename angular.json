@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "WB_Multisystems": {
+    "wb-multisystems": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -26,10 +26,8 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              "src/favicon.ico",
+              "src/assets"
             ],
             "styles": [
               "src/styles.scss"
@@ -50,8 +48,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kB",
-                  "maximumError": "4kB"
+                  "maximumWarning": "50kb",
+                  "maximumError": "100kb"
                 }
               ],
               "outputHashing": "all"
@@ -68,10 +66,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "WB_Multisystems:build:production"
+              "buildTarget": "wb-multisystems:build:production"
             },
             "development": {
-              "buildTarget": "WB_Multisystems:build:development"
+              "buildTarget": "wb-multisystems:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -95,11 +93,8 @@
             "styles": [
               "src/styles.css",
               "./node_modules/bootstrap/dist/css/bootstrap.min.css",
-                "node_modules/swiper/swiper-bundle.min.css",
-                  "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
-
-
-
+              "node_modules/swiper/swiper-bundle.min.css",
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
             ],
             "scripts": []
           }

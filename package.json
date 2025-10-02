@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:WB_Multisystems": "node dist/wb-multisystems/server/server.mjs"
+    "serve:ssr:WB-Multisystems": "node dist/wb-multisystems/server/server.mjs"
   },
   "private": true,
   "dependencies": {
