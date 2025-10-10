@@ -5,6 +5,7 @@ import { ServicesComponent } from './components/services/services.component';
 import { WorkComponent } from './components/work/work.component';
 import { PartnersComponent } from './components/partners/partners.component';
 import { FooterComponent } from './footer/footer.component';
+// import { Home1Component } from './components/home1/home1.component';
 
 export const routes: Routes = [
   
@@ -20,6 +21,9 @@ export const routes: Routes = [
   
   { path: 'partners', component: PartnersComponent},
   
-  { path: 'contact', component: FooterComponent}
+  { path: 'contact', component: FooterComponent},
+
+    // { path: 'home1', component: Home1Component}
+
   
 ];
